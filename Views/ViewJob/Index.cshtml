@@ -1,0 +1,101 @@
+﻿@model IEnumerable<MVC_PROJECT.JobInsert_Tab>
+@{
+    ViewBag.Title = "ViewJob";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+
+@using (Html.BeginForm("searchjob_click", "ViewJob", FormMethod.Post))
+{
+<form method="post" action="@Url.Action("searchjob_click","ViewJob")">
+    @if (Model != null && Model.Any())
+    {
+        <div class="row g-3 mb-3">
+
+            <div class="col-md-3">
+                <input type="text" name="Job_Experience"
+                       class="form-control"
+                       placeholder="Experience">
+            </div>
+
+            <div class="col-md-3">
+                <input type="text" name="Job_Skillwanted"
+                       class="form-control"
+                       placeholder="Skill">
+            </div>
+
+            <div class="col-md-3">
+                <input type="text" name="Job_Location"
+                       class="form-control"
+                       placeholder="Location">
+            </div>
+
+            <div class="col-md-3">
+                <input type="text" name="Job_Salary"
+                       class="form-control"
+                       placeholder="Salary">
+            </div>
+
+        </div>
+
+    }
+    else
+    {
+        <div class="alert alert-danger text-center">
+            No jobs found..
+        </div>}
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">
+            🔍 Search
+        </button>
+
+        <a href="@Url.Action("Index","ViewJob")" class="btn btn-secondary">
+            Reset
+        </a>
+    </div>
+
+</form>
+}
+<br />
+
+<table class="table">
+    <thead class="table-dark">
+        <tr>
+            <th>Company</th>
+            <th>Job</th>
+            <th>Description</th>
+            <th>Experience</th>
+            <th>Skill</th>
+            <th>Salary</th>
+            <th>End Date</th>
+            <th>Location</th>
+            <th>Applay</th> 
+        </tr>
+    </thead>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Company_Id</td>
+            <td>@item.Job_Title</td>
+            <td>@item.Job_Description</td>
+            <td>@item.Job_Experience</td>
+            <td>@item.Job_Skillwanted</td>
+            <td>@item.Job_Salary</td>
+            <td>@item.Job_EndDate</td>
+            <td>@item.Job_Location</td>
+
+            <td>
+                @Html.ActionLink(
+                        "Apply",
+                        "Application_pageload",
+                        "JobApplication",
+                        new { jobId = item.Job_Id },   // ✅ pass Job_Id
+                        new { @class = "btn btn-success btn-sm" } // ✅ correct way
+                    )
+            </td>
+        </tr>
+    }
+</table>

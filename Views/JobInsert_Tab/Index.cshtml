@@ -1,0 +1,82 @@
+﻿@model IEnumerable<MVC_PROJECT.JobInsert_Tab>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.Company_Id)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Job_Title)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Job_Description)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Job_Salary)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Job_Skillwanted)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Job_Experience)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Job_Location)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Job_EndDate)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.Job_Status)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.Company_Id)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Job_Title)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Job_Description)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Job_Salary)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Job_Skillwanted)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Job_Experience)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Job_Location)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Job_EndDate)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.Job_Status)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.Job_Id }) |
+            @Html.ActionLink("Details", "Details", new { id=item.Job_Id }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.Job_Id })
+        </td>
+    </tr>
+}
+
+</table>

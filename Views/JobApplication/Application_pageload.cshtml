@@ -1,0 +1,34 @@
+﻿@model MVC_PROJECT.Models.jobApplication
+@{
+    ViewBag.Title = "Application_pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Application_pageload</h2>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h3 class="text-center mb-4">Job Application Form</h3>
+
+        @using (Html.BeginForm("Application_Click", "JobApplication", FormMethod.Post, new { enctype = "multipart/form-data" }))
+        {
+
+            <div class="mb-3">
+                <label class="form-label">Upload Resume</label>
+                <input type="file" name="file" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Date</label>
+                @Html.TextBoxFor(m => m.Date, new { @class = "form-control", @readonly = "readonly", @Value = DateTime.Now.ToString("yyyy-MM-dd") })
+            </div>
+
+
+
+
+            <div class="text-center">
+                <button type="submit" class="btn btn-primary px-4">Apply</button>
+            </div>}
+    </div>
+</div>

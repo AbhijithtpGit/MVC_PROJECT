@@ -1,0 +1,76 @@
+﻿@model MVC_PROJECT.Models.InsertJob
+@{
+    ViewBag.Title = "Insert Job";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="card shadow-lg p-4 rounded">
+        <h3 class="text-center mb-4">Post a Job</h3>
+
+        @using (Html.BeginForm("JobInsert_Click", "JobInsert", FormMethod.Post))
+        {
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Job Title</label>
+                    @Html.TextBoxFor(m => m.Job_Title, new { @class = "form-control", placeholder = "Enter job title" })
+                    @Html.ValidationMessageFor(m => m.Job_Title, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Salary</label>
+                    @Html.TextBoxFor(m => m.Job_Salary, new { @class = "form-control", placeholder = "Enter salary" })
+                    @Html.ValidationMessageFor(m => m.Job_Salary, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label>Description</label>
+                @Html.TextAreaFor(m => m.Job_Description, new { @class = "form-control", rows = 3, placeholder = "Enter job description" })
+                @Html.ValidationMessageFor(m => m.Job_Description, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Skills Required</label>
+                    @Html.TextBoxFor(m => m.Job_Skillwanted, new { @class = "form-control", placeholder = "e.g. .NET, SQL" })
+                    @Html.ValidationMessageFor(m => m.Job_Skillwanted, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>Experience</label>
+                    @Html.TextBoxFor(m => m.Job_Experience, new { @class = "form-control", placeholder = "e.g. 2+ years" })
+                    @Html.ValidationMessageFor(m => m.Job_Experience, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label>Location</label>
+                    @Html.TextBoxFor(m => m.Job_Location, new { @class = "form-control", placeholder = "Enter location" })
+                    @Html.ValidationMessageFor(m => m.Job_Location, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label>End Date</label>
+                    @Html.TextBoxFor(m => m.Job_EndDate, new { @class = "form-control", type = "date" })
+                    @Html.ValidationMessageFor(m => m.Job_EndDate, "", new { @class = "text-danger" })
+                </div>
+            </div>
+            <br />
+
+            <div class="text-center mt-4">
+                <button type="submit" class="btn btn-primary px-5">Post Job</button>
+            </div>
+
+            if (Model != null && Model.message != null)
+            {
+                <div class="alert alert-success mt-3 text-center">
+                    @Model.message
+                </div>
+            }
+        }
+    </div>
+</div>
